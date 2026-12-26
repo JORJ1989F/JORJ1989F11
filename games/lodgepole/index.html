@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><title>Lodgepole</title>
+<html lang="en"><head><meta charset="utf-8"><!-- speed-first --><script>/* the browser's own Math.hypot is about five times slower than this */(function(){var S=Math.sqrt,O=Math.hypot;Math.hypot=function(a,b,c){var n=arguments.length;return n===2?S(a*a+b*b):n===3?S(a*a+b*b+c*c):O.apply(Math,arguments)}})()</script><!-- /speed-first -->
+<title>Lodgepole</title>
 <meta name="claude:search" content="Lodgepole is a first-person wilderness survival game in realistic 3D. You live in a ten-by-ten log cabin in the mountains with a dog named Tick, through spring, summer, autumn and winter. You chop wood, hunt, fish, cook, craft, keep warm and keep your spirits up. Similar to Green Hell and The Long Dark, with 4K output, day and night, weather and a free roam mode.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="author" content="Produced by Jack Orville Rose Jr">
@@ -71,5 +72,107 @@ kbd{font:600 14px/24px "Barlow Condensed",sans-serif;min-width:25px;text-align:c
 <div id="panel"></div>
 <div id="touch"><div id="stick"><i></i></div><button id="bU">Use</button><button id="bE">E</button><button id="bR">R</button><button id="bT">Tool</button><button id="bP">Pack</button><button id="bL">Lamp</button><button id="bQ">Tick</button><button id="bM">Menu</button></div>
 <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+<!-- speed: made by speed/tune.mjs, do not edit by hand -->
+<link rel="modulepreload" href="./js/engine.js">
+<link rel="modulepreload" href="./js/audio.js">
+<link rel="modulepreload" href="./js/game.js">
+<link rel="modulepreload" href="./js/ui.js">
+<link rel="modulepreload" href="./js/story.js">
+<link rel="modulepreload" href="./js/world.js">
+<link rel="modulepreload" href="./js/util.js">
+<link rel="modulepreload" href="./js/pad.js">
+<link rel="modulepreload" href="./js/gfx.js">
+<link rel="modulepreload" href="./js/load.js">
+<link rel="modulepreload" href="./js/flora.js">
+<link rel="modulepreload" href="./js/climate.js">
+<link rel="modulepreload" href="./js/light.js">
+<link rel="modulepreload" href="./js/taa.js">
+<link rel="modulepreload" href="./js/fish.js">
+<link rel="modulepreload" href="./js/sites.js">
+<link rel="modulepreload" href="./js/body.js">
+<link rel="modulepreload" href="./js/plants.js">
+<link rel="modulepreload" href="./js/saga.js">
+<link rel="modulepreload" href="./js/finds.js">
+<link rel="modulepreload" href="./js/wild.js">
+<link rel="modulepreload" href="./js/works.js">
+<link rel="modulepreload" href="./js/trade.js">
+<link rel="modulepreload" href="./js/cabin.js">
+<link rel="modulepreload" href="./js/fx.js">
+<link rel="modulepreload" href="./js/player.js">
+<link rel="modulepreload" href="./js/fauna.js">
+<link rel="modulepreload" href="./js/life.js">
+<link rel="modulepreload" href="./js/yard.js">
+<link rel="modulepreload" href="./js/props.js">
+<link rel="modulepreload" href="./js/crafts.js">
+<link rel="modulepreload" href="./js/places.js">
+<link rel="modulepreload" href="./js/crawl.js">
+<link rel="modulepreload" href="./js/folk.js">
+<link rel="modulepreload" href="./js/cave.js">
+<link rel="modulepreload" href="./js/skin.js">
+<link rel="modulepreload" href="./js/animals.js">
+<link rel="modulepreload" href="./js/areas.js">
+<link rel="preload" as="font" type="font/woff2" href="./fonts/barlow-latin-400-normal.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="./fonts/barlow-condensed-latin-700-normal.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="./fonts/barlow-condensed-latin-500-normal.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="./fonts/kalam-latin-400-normal.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="./fonts/barlow-condensed-latin-600-normal.woff2" crossorigin>
+<link rel="prefetch" href="./tex/bark_pine_c.webp">
+<link rel="prefetch" href="./tex/bark_pine_n.jpg">
+<link rel="prefetch" href="./tex/bark_spruce_c.webp">
+<link rel="prefetch" href="./tex/bark_spruce_n.jpg">
+<link rel="prefetch" href="./tex/bark_aspen_c.webp">
+<link rel="prefetch" href="./tex/bark_aspen_n.jpg">
+<link rel="prefetch" href="./tex/log_c.webp">
+<link rel="prefetch" href="./tex/log_n.jpg">
+<link rel="prefetch" href="./tex/floor_c.webp">
+<link rel="prefetch" href="./tex/floor_n.jpg">
+<link rel="prefetch" href="./tex/wool_c.webp">
+<link rel="prefetch" href="./tex/wool_n.jpg">
+<link rel="prefetch" href="./tex/logend_c.webp">
+<link rel="prefetch" href="./tex/bough.webp">
+<link rel="prefetch" href="./tex/pine.webp">
+<link rel="prefetch" href="./tex/aspen.webp">
+<link rel="prefetch" href="./tex/shrub.webp">
+<link rel="prefetch" href="./tex/fern.webp">
+<link rel="prefetch" href="./tex/flowers.webp">
+<link rel="prefetch" href="./tex/water_n.jpg">
+<link rel="prefetch" href="./tex/mtn_n.webp">
+<link rel="prefetch" href="./tex/mtn_h.png">
+<link rel="prefetch" href="./tex/noise.png">
+<link rel="prefetch" href="./tex/g0_c.webp">
+<link rel="prefetch" href="./tex/g1_c.webp">
+<link rel="prefetch" href="./tex/g2_c.webp">
+<link rel="prefetch" href="./tex/g3_c.webp">
+<link rel="prefetch" href="./tex/g4_c.webp">
+<link rel="prefetch" href="./tex/g5_c.webp">
+<link rel="prefetch" href="./tex/g6_c.webp">
+<link rel="prefetch" href="./tex/g0_n.jpg">
+<link rel="prefetch" href="./tex/g1_n.jpg">
+<link rel="prefetch" href="./tex/g2_n.jpg">
+<link rel="prefetch" href="./tex/g3_n.jpg">
+<link rel="prefetch" href="./tex/g4_n.jpg">
+<link rel="prefetch" href="./tex/g5_n.jpg">
+<link rel="prefetch" href="./tex/g6_n.jpg">
+<link rel="prefetch" href="./mdl/cave.json">
+<link rel="prefetch" href="./mdl/models.json">
+<link rel="prefetch" href="./mdl/dog.json">
+<link rel="prefetch" href="./mdl/wolf.json">
+<link rel="prefetch" href="./mdl/deer.json">
+<link rel="prefetch" href="./mdl/bear.json">
+<link rel="prefetch" href="./mdl/hare.json">
+<link rel="prefetch" href="./mdl/fist.json">
+<link rel="prefetch" href="./mdl/open.json">
+<link rel="prefetch" href="./mdl/rocks.json">
+<link rel="prefetch" href="./mdl/arm.json">
+<link rel="prefetch" href="./mdl/leg.json">
+<link rel="prefetch" href="./mdl/lance.json">
+<link rel="prefetch" href="./mdl/h_long.json">
+<link rel="prefetch" href="./mdl/h_big.json">
+<link rel="prefetch" href="./mdl/h_little.json">
+<link rel="prefetch" href="./mdl/h_mother.json">
+<link rel="prefetch" href="./mdl/clouds.json">
+<style>#load{transition-duration:.15s!important;transition-delay:0s!important}</style>
+<script>/* keeps downloaded files for the next visit, see speed-sw.js */if(/\.github\.io$/.test(location.hostname)&&'serviceWorker'in navigator)addEventListener('load',function(){setTimeout(function(){navigator.serviceWorker.register('../speed-sw.js',{scope:'./'}).then(function(){return navigator.serviceWorker.ready}).then(function(r){setTimeout(function(){r.active&&r.active.postMessage({keep:performance.getEntriesByType('resource').map(function(e){return e.name})})},4000)}).catch(function(){})},2500)})</script>
+<!-- /speed -->
 <script type="module" src="./js/main.js"></script>
 </body></html>
