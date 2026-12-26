@@ -16,7 +16,7 @@ Every page in this repo was loaded and timed. The slow ones were profiled, and t
 |---|---:|---:|---:|
 | Hollow Woods Remastered | 3.4 s | 2.7 s | 16 |
 | Liberty ’95 Remastered | 8.9 s | 7.1 s | 14 |
-| Lodgepole | 22.2 s | 19.8 s | 13 |
+| Green Hill | 22.2 s | 19.8 s | 13 |
 | Neon Borough Remastered | 8.2 s | 6.8 s | 15 |
 | Time Served Remastered | 2.7 s | 1.3 s | 12 |
 
@@ -58,7 +58,7 @@ Every page in this repo was loaded and timed. The slow ones were profiled, and t
 13. Distances are worked out with a routine about five times faster than the browser’s own Math.hypot, from the first line of the page.
 14. Pointing at Play in the library starts its downloads before you click.
 
-## Lodgepole
+## Green Hill
 `games/lodgepole/`
 
 1. Every shader the first view needs is started at once, so the graphics driver builds them side by side instead of one after another.
