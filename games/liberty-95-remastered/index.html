@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en">
-<head><script src="../shared/pop.js"></script><script src="../shared/hubpad.js" data-app="weird-games/games/liberty-95"></script><script src="../shared/needs3d.js"></script>
+<head><script src="../shared/pop.js" data-pop='{"sat":0,"lift":0.06,"rim":0.22,"line":1.1,"vivid":1.04,"back":0.1,"calm":0.12}'></script><script src="../shared/hubpad.js" data-app="weird-games/games/liberty-95"></script><script src="../shared/needs3d.js"></script>
 <meta charset="utf-8"><!-- speed-first --><script>/* the browser's own Math.hypot is about five times slower than this */(function(){var S=Math.sqrt,O=Math.hypot;Math.hypot=function(a,b,c){var n=arguments.length;return n===2?S(a*a+b*b):n===3?S(a*a+b*b+c*c):O.apply(Math,arguments)}})()</script><script>/* this game draws into a picture first, so its shaders are built for that, once */globalThis.__spTarget=1</script><!-- /speed-first -->
 <meta name="author" content="Jack Orville Rose Jr">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -17,12 +17,17 @@
 <link rel="modulepreload" href="../shared/city/js/city.js">
 <link rel="modulepreload" href="../shared/city/js/street.js">
 <link rel="modulepreload" href="../shared/city/js/traffic.js">
-<link rel="modulepreload" href="../shared/city/js/crowd.js">
 <link rel="modulepreload" href="../shared/city/js/fx.js">
-<link rel="modulepreload" href="../shared/city/js/actor.js">
 <link rel="modulepreload" href="./areas.js">
 <link rel="modulepreload" href="./land.js">
 <link rel="modulepreload" href="./rules.js">
+<link rel="modulepreload" href="./streets.js">
+<link rel="modulepreload" href="../shared/streetlife/remaster.js">
+<link rel="modulepreload" href="../shared/streetlife/town.js">
+<link rel="modulepreload" href="../shared/streetlife/folk.js">
+<link rel="modulepreload" href="../shared/streetlife/crash.js">
+<link rel="modulepreload" href="../shared/streetlife/noise.js">
+<link rel="modulepreload" href="../shared/city/lib/jsm/libs/meshopt_decoder.module.js">
 <link rel="modulepreload" href="../shared/city/lib/jsm/postprocessing/EffectComposer.js">
 <link rel="modulepreload" href="../shared/city/lib/jsm/postprocessing/RenderPass.js">
 <link rel="modulepreload" href="../shared/city/lib/jsm/postprocessing/GTAOPass.js">
@@ -33,8 +38,6 @@
 <link rel="modulepreload" href="../shared/city/js/flora.js">
 <link rel="modulepreload" href="../shared/city/js/props.js">
 <link rel="modulepreload" href="../shared/city/lib/jsm/loaders/GLTFLoader.js">
-<link rel="modulepreload" href="../shared/city/lib/jsm/utils/SkeletonUtils.js">
-<link rel="modulepreload" href="../shared/city/js/people.js">
 <link rel="modulepreload" href="../shared/city/js/cars.js">
 <link rel="modulepreload" href="./jobs.js">
 <link rel="modulepreload" href="../shared/city/lib/three.core.min.js">
@@ -91,6 +94,24 @@
 <link rel="preload" as="image" href="../shared/city/assets/bark_n.jpg" crossorigin fetchpriority="low">
 <link rel="preload" as="image" href="../shared/city/assets/leaves2.webp" crossorigin fetchpriority="low">
 <link rel="preload" as="image" href="../shared/city/assets/leaves.webp" crossorigin fetchpriority="low">
+<link rel="prefetch" href="../shared/streetlife/people/moves.bin" fetchpriority="high">
+<link rel="prefetch" href="../shared/streetlife/people/vin.glb" fetchpriority="high">
+<link rel="prefetch" href="../shared/streetlife/people/m02.glb" fetchpriority="high">
+<link rel="prefetch" href="../shared/streetlife/people/f01.glb" fetchpriority="high">
+<link rel="prefetch" href="../shared/streetlife/people/m03.glb" fetchpriority="high">
+<link rel="prefetch" href="../shared/streetlife/people/f02.glb" fetchpriority="high">
+<link rel="prefetch" href="../shared/streetlife/people/m06.glb" fetchpriority="high">
+<link rel="prefetch" href="../shared/streetlife/people/f05.glb" fetchpriority="high">
+<link rel="prefetch" href="../shared/streetlife/people/m12.glb" fetchpriority="high">
+<link rel="prefetch" href="../shared/streetlife/people/f08.glb" fetchpriority="high">
+<link rel="prefetch" href="../shared/streetlife/people/m13.glb" fetchpriority="high">
+<link rel="prefetch" href="../shared/streetlife/people/f13.glb" fetchpriority="high">
+<link rel="prefetch" href="../shared/streetlife/people/m16.glb" fetchpriority="high">
+<link rel="prefetch" href="../shared/streetlife/people/f14.glb" fetchpriority="high">
+<link rel="prefetch" href="../shared/streetlife/people/b02.glb" fetchpriority="high">
+<link rel="prefetch" href="../shared/streetlife/people/g01.glb" fetchpriority="high">
+<link rel="prefetch" href="../shared/streetlife/people/b05.glb" fetchpriority="high">
+<link rel="prefetch" href="../shared/streetlife/people/w01.glb" fetchpriority="high">
 <link rel="prefetch" href="../shared/city/assets/car_saloon.glb">
 <link rel="prefetch" href="../shared/city/assets/car_saloon_lo.glb">
 <link rel="prefetch" href="../shared/city/assets/car_hatch.glb">
@@ -112,37 +133,6 @@
 <link rel="preload" as="image" href="../shared/city/assets/planks_h.webp" crossorigin fetchpriority="low">
 <link rel="preload" as="image" href="../shared/city/assets/wood_c.webp" crossorigin fetchpriority="low">
 <link rel="preload" as="image" href="../shared/city/assets/wood_n.webp" crossorigin fetchpriority="low">
-<link rel="prefetch" href="../shared/city/assets/tomas_lo.glb">
-<link rel="preload" as="image" href="../shared/city/assets/skin_tomas.jpg" crossorigin fetchpriority="low">
-<link rel="preload" as="image" href="../shared/city/assets/skin_tomas_n.webp" crossorigin fetchpriority="low">
-<link rel="preload" as="image" href="../shared/city/assets/skin_tomas_r.webp" crossorigin fetchpriority="low">
-<link rel="preload" as="image" href="../shared/city/assets/eye.jpg" crossorigin fetchpriority="low">
-<link rel="prefetch" href="../shared/city/assets/mei_lo.glb">
-<link rel="preload" as="image" href="../shared/city/assets/skin_mei.jpg" crossorigin fetchpriority="low">
-<link rel="preload" as="image" href="../shared/city/assets/skin_mei_n.webp" crossorigin fetchpriority="low">
-<link rel="preload" as="image" href="../shared/city/assets/skin_mei_r.webp" crossorigin fetchpriority="low">
-<link rel="prefetch" href="../shared/city/assets/osei_lo.glb">
-<link rel="preload" as="image" href="../shared/city/assets/skin_osei.jpg" crossorigin fetchpriority="low">
-<link rel="preload" as="image" href="../shared/city/assets/skin_osei_n.webp" crossorigin fetchpriority="low">
-<link rel="preload" as="image" href="../shared/city/assets/skin_osei_r.webp" crossorigin fetchpriority="low">
-<link rel="prefetch" href="../shared/city/assets/ines_lo.glb">
-<link rel="preload" as="image" href="../shared/city/assets/skin_ines.jpg" crossorigin fetchpriority="low">
-<link rel="preload" as="image" href="../shared/city/assets/skin_ines_n.webp" crossorigin fetchpriority="low">
-<link rel="preload" as="image" href="../shared/city/assets/skin_ines_r.webp" crossorigin fetchpriority="low">
-<link rel="prefetch" href="../shared/city/assets/bram_lo.glb">
-<link rel="preload" as="image" href="../shared/city/assets/skin_bram.jpg" crossorigin fetchpriority="low">
-<link rel="preload" as="image" href="../shared/city/assets/skin_bram_n.webp" crossorigin fetchpriority="low">
-<link rel="preload" as="image" href="../shared/city/assets/skin_bram_r.webp" crossorigin fetchpriority="low">
-<link rel="prefetch" href="../shared/city/assets/arlo_lo.glb">
-<link rel="preload" as="image" href="../shared/city/assets/skin_arlo.jpg" crossorigin fetchpriority="low">
-<link rel="preload" as="image" href="../shared/city/assets/skin_arlo_n.webp" crossorigin fetchpriority="low">
-<link rel="preload" as="image" href="../shared/city/assets/skin_arlo_r.webp" crossorigin fetchpriority="low">
-<link rel="prefetch" href="../shared/city/assets/edda_lo.glb">
-<link rel="preload" as="image" href="../shared/city/assets/skin_edda.jpg" crossorigin fetchpriority="low">
-<link rel="preload" as="image" href="../shared/city/assets/skin_edda_n.webp" crossorigin fetchpriority="low">
-<link rel="preload" as="image" href="../shared/city/assets/skin_edda_r.webp" crossorigin fetchpriority="low">
-<link rel="prefetch" href="../shared/city/assets/arlo.glb">
-<link rel="prefetch" href="../shared/city/assets/ines.glb">
 <link rel="preload" as="image" href="../shared/city/assets/soil_c.webp" crossorigin fetchpriority="low">
 <link rel="preload" as="image" href="../shared/city/assets/soil_n.webp" crossorigin fetchpriority="low">
 <link rel="preload" as="image" href="../shared/city/assets/tufts.webp" crossorigin fetchpriority="low">
@@ -154,7 +144,6 @@
 <link rel="preload" as="image" href="../shared/city/assets/batten_n.webp" crossorigin fetchpriority="low">
 <link rel="preload" as="image" href="../shared/city/assets/tin_c.webp" crossorigin fetchpriority="low">
 <link rel="preload" as="image" href="../shared/city/assets/tin_n.webp" crossorigin fetchpriority="low">
-<link rel="preload" as="image" href="../shared/city/assets/wrinkle.jpg" crossorigin fetchpriority="low">
 <link rel="preload" as="image" href="../shared/city/assets/carmask.webp" crossorigin fetchpriority="low">
 <link rel="preload" as="image" href="../shared/city/assets/slate_c.webp" crossorigin fetchpriority="low">
 <link rel="preload" as="image" href="../shared/city/assets/slate_n.webp" crossorigin fetchpriority="low">
