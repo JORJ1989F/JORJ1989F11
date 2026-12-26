@@ -11,6 +11,7 @@
 <link rel="stylesheet" href="style.css">
 <script type="importmap">{"imports":{"three":"../shared/city/lib/three.module.min.js","three/addons/":"../shared/city/lib/jsm/"}}</script>
 <!-- speed: made by speed/tune.mjs, do not edit by hand -->
+<link rel="modulepreload" href="../shared/city/lib/three.module.min.js">
 <link rel="modulepreload" href="../shared/city/js/core.js">
 <link rel="modulepreload" href="../shared/city/js/build.js">
 <link rel="modulepreload" href="../shared/city/js/city.js">
@@ -45,6 +46,7 @@
 <link rel="modulepreload" href="../shared/city/lib/jsm/shaders/PoissonDenoiseShader.js">
 <link rel="modulepreload" href="../shared/city/lib/jsm/math/SimplexNoise.js">
 <link rel="modulepreload" href="../shared/city/lib/jsm/shaders/OutputShader.js">
+<link rel="preload" as="style" href="./style.css">
 <link rel="preload" as="font" type="font/woff2" href="./fonts/barlow-condensed-600.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="./fonts/barlow-condensed-800.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="./fonts/anton.woff2" crossorigin>
@@ -56,8 +58,8 @@
 <link rel="preload" as="font" type="font/woff2" href="../shared/city/fonts/anton.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="../shared/city/fonts/league-gothic.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="../shared/city/fonts/barlow-condensed-600.woff2" crossorigin>
-<link rel="preload" as="image" href="../shared/city/assets/noise.jpg" crossorigin fetchpriority="low">
-<link rel="preload" as="image" href="../shared/city/assets/ripple.jpg" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="../shared/city/assets/noise.jpg" crossorigin fetchpriority="high">
+<link rel="preload" as="image" href="../shared/city/assets/ripple.jpg" crossorigin fetchpriority="high">
 <link rel="preload" as="image" href="../shared/city/assets/s_golden.jpg" crossorigin fetchpriority="low">
 <link rel="preload" as="image" href="../shared/city/assets/asphalt_c.webp" crossorigin fetchpriority="low">
 <link rel="preload" as="image" href="../shared/city/assets/asphalt_n.webp" crossorigin fetchpriority="low">
