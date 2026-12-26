@@ -45,7 +45,11 @@ export const SITES = [
   { id: 'bus', n: 'The school bus', x: 836, z: -330, rot: .9, clr: 10, gr: 5, flat: 7, blend: 7, r: 18, ext: 18 },
   { id: 'still', n: 'The still', x: 642, z: 262, rot: .6, clr: 7, gr: 4.4, flat: 5, blend: 6, r: 14 },
   { id: 'stonewood', n: 'The stone forest', x: 1440, z: 262, rot: 0, clr: 30, gr: 0, r: 30, ext: 34, far: 220 },
-  { id: 'crossing', n: 'The log crossing', river: [1058, 202], clr: 7, gr: 0, r: 13, ext: 20 }];
+  { id: 'crossing', n: 'The log crossing', river: [1058, 202], clr: 7, gr: 0, r: 13, ext: 20 },
+  { id: 'runoff', n: 'The runoff', x: 190, z: -262, rot: .5, clr: 60, gr: 0, r: 46, ext: 64, far: 330 }];
+// what came out of the coal mine: ponds as the builder says them (x, z, radius) and as the world does, the heap, and the ditch from one to the next
+const rw = (x, z) => [190 + x * Math.cos(.5) + z * Math.sin(.5), -262 - x * Math.sin(.5) + z * Math.cos(.5)];
+export const RUN = { x: 190, z: -262, hx: 3, hz: -38, L: [[2, -13, 5.5], [-7, 2, 8], [8, 20, 11]], sh: [23.8, -1.9] }; RUN.pools = RUN.L.map(([x, z, r]) => { const [a, b] = rw(x, z); return { x: a, z: b, r, pool: r, run: 1 }; }); RUN.heap = rw(RUN.hx, RUN.hz); RUN.shack = rw(...RUN.sh); RUN.ditch = [[[3, -20.5], [2, -13]], [[2, -13], [-7, 2]], [[-7, 2], [8, 20]]].map(e => e.map(q => rw(...q)));
 // the gorge: a crack in the south country, cut after everything else
 export const GORGE = [[-540, 296], [-470, 306], [-400, 326], [-340, 344], [-300, 350], [-240, 358], [-190, 366], [-152, 377], [-110, 396], [-74, 422], [-44, 464], [-26, 540]];
 export function gorge(x, z) { // [distance to the middle, how far along]
