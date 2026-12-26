@@ -1,8 +1,12 @@
-# JORJ1989F11: Lodgepole and Hollow Woods Remastered
+# JORJ1989F11: Lodgepole and the newest remasters
 
 **Lodgepole**. Live off grid in a ten-by-ten log cabin with a dog named Tick. Hunt, fish, trap, cook, garden, build and explore two valleys through four seasons.
 
 **Hollow Woods Remastered**. A boy, a firefly and the long way through the dark. All 75 levels of the shadow platformer, rebuilt as real 3D places.
+
+**Neon Borough Remastered**. One pigeon, a borrowed car and forty neighborhoods after dark. The whole of Neon Borough as a real 3D city.
+
+**Liberty ’95 Remastered**. Twenty-five favors in a West Virginia river town in the fall, with a gold-domed Capitol, two rivers and seven bridges.
 
 Part of [J@ck's Projects](https://jorj1989f.github.io/JORJ1989F10/).
 
@@ -10,6 +14,8 @@ Part of [J@ck's Projects](https://jorj1989f.github.io/JORJ1989F10/).
 | --- | --- | --- | --- |
 | Lodgepole | `games/lodgepole/` | 31 MB |  |
 | Hollow Woods Remastered | `games/hollow-woods-4k/` | 41 MB | [Hollow Woods](https://jorj1989f.github.io/JORJ1989F06/games/hollow-woods/) |
+| Neon Borough Remastered | `games/neon-borough-remastered/` | 4 MB + 36 MB | [Neon Borough](https://jorj1989f.github.io/JORJ1989F08/games/neon-borough/) |
+| Liberty ’95 Remastered | `games/liberty-95-remastered/` | 4 MB + 36 MB | [Liberty ’95](https://jorj1989f.github.io/JORJ1989F03/games/liberty-95/) |
 
 ## Turn the site on
 
