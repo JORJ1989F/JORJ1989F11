@@ -1766,7 +1766,7 @@ function guardMissionCheck(){const g=S&&S.g;if(!g||!g.onDuty||!g.cur||!isGuard()
   guardMissions().forEach(m=>{if(!m.done&&m.p>=m.goal){g.md.done.push(m.id);g.xp+=m.xp;g.cur.xp+=m.xp;toast('Mission complete: '+m.t+' (+'+m.xp+' XP)')}})}
 function guardMissionHTML(){const ms=guardMissions();if(!ms.length)return'<p class="dim">Clock in to receive this shift\'s missions.</p>';
   return'<h4>Shift missions</h4>'+ms.map(m=>`<div>${m.done?'✅':'⬜'} ${esc(m.t)} <span class="dim">(${m.p}/${m.goal} · +${m.xp} XP)</span></div>`).join('')}
-const HOLD_=new URLSearchParams(location.search).has('hold');function loop(step){if(!HOLD_)requestAnimationFrame(()=>loop());const dt=(step||Math.min(clock.getDelta(),0.1))*funTimeScale();const t=clock.elapsedTime;
+const HOLD_=new URLSearchParams(location.search).has('hold');function loop(step){if(!HOLD_)requestAnimationFrame(()=>loop());if(!step&&window.__cover?.still)return;const dt=(step||Math.min(clock.getDelta(),0.1))*funTimeScale();const t=clock.elapsedTime;
   pollPad(dt);autoplayTick(dt);if(LU.on&&(mode!=='title'||demo))lineupLeave();
   {const far=mode==='play';compound.visible=gr.visible=yd.visible=skyDome.visible=far}
   if(mode==='court'){courtLight();pose(dt,camera.position,46,camera);renderer.setScissorTest(false);renderer.setViewport(0,0,innerWidth,innerHeight);canvas.style.filter='none';$('#fx').className='';finalRender(camera,t,dt);return}

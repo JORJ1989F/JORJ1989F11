@@ -93,7 +93,7 @@ async function boot() {
   ready = hooks.ready = true; document.body.classList.add('ready'); say('', 1); resize(); title();
 }
 let last = performance.now(); const meP = V(0, 0, 0);
-function step(now) { if (!Q.has('hold')) requestAnimationFrame(step); if (!ready) return; const dt = Math.min(.05, (now - last) / 1000) || .016; last = now; pad(); run(dt); }
+function step(now) { if (!Q.has('hold')) requestAnimationFrame(step); if (!ready || window.__cover?.still) return; const dt = Math.min(.05, (now - last) / 1000) || .016; last = now; pad(); run(dt); }
 function run(dt) {
   tick(dt); const p = state.player; const me = state.started ? meP.set(p.x * S, 0, p.y * S) : meP.copy(E.camera.position).setY(0);
   film(dt, me); const cp = E.camera.position; city.step(cp, state.started ? 3 : 6); setSignals(); fleet.step(state.frame);

@@ -7,3 +7,5 @@ The people are shaped from the MakeHuman base mesh, CC0 1.0 (http://www.makehuma
 The way people walk, run and stand: motion-capture clips from Microsoft Rocketbox. Copyright 2020 Microsoft. MIT License, in ../shared/streetlife/LICENSE-people.txt.
 https://github.com/microsoft/Microsoft-Rocketbox
 Public Sans, SIL Open Font License 1.1. The license is in fonts/OFL.txt.
+
+Title page letters: Gluten and Nunito, SIL Open Font License 1.1 (../shared/streetlife/title/OFL.txt).

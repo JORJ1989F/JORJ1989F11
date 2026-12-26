@@ -133,7 +133,7 @@ async function boot() {
 }
 let last = performance.now(), jumped = false; const meP = V(0, 0, 0);
 function step(now) {
-  if (!Q.has('hold')) requestAnimationFrame(step); if (!ready) return; const dt = Math.min(.05, (now - last) / 1000) || .016; last = now; pad(); run(dt);
+  if (!Q.has('hold')) requestAnimationFrame(step); if (!ready || window.__cover?.still) return; const dt = Math.min(.05, (now - last) / 1000) || .016; last = now; pad(); run(dt);
 }
 // a controller: sticks and triggers to drive, and every button on screen can be reached with the D-pad
 let was = {}; const press = k => { for (const t of ['keydown', 'keyup']) dispatchEvent(new KeyboardEvent(t, { key: k, bubbles: true })); };
