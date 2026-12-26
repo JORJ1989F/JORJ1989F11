@@ -59,7 +59,7 @@ Every page in this repo was loaded and timed. The slow ones were profiled, and t
 2. Shader logs are no longer read back after every build. Each read made the page stop and wait for the graphics card.
 3. Large pictures for the 3D surfaces are unpacked on other processor cores, so loading them no longer freezes the page.
 4. Laptops with two graphics chips are asked for the faster one.
-5. 39 code files are asked for at the top of the page, all together. Before, each was found only after the one before it had arrived.
+5. 44 code files are asked for at the top of the page, all together. Before, each was found only after the one before it had arrived.
 6. 55 pictures, models and data files start downloading at once, behind the code, instead of waiting for the game to ask.
 7. 5 typeface files are fetched with the page, so words do not appear late.
 8. The loading cover clears in 0.15 seconds once the game is ready, instead of a slow fade.
@@ -67,6 +67,8 @@ Every page in this repo was loaded and timed. The slow ones were profiled, and t
 10. 2 PNG pictures are packed tighter with not one pixel changed, which saves 85 KB.
 11. Distances are worked out with a routine about five times faster than the browser’s own Math.hypot, from the first line of the page.
 12. Pointing at Play in the library starts its downloads before you click.
+6. Grass, plants, flowers and pebbles are drawn only where you are looking. Before, everything around you was drawn, behind you too. That takes the work from about 16.5 million triangles a frame to about 7.5 million, and the picture stays the same.
+7. Distant ground is drawn in large blocks, which saves up to 200 separate draws a frame.
 
 ## Neon Borough Remastered
 `games/neon-borough-remastered/`
