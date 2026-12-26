@@ -8,6 +8,8 @@
 
 **Liberty ’95 Remastered**. Twenty-five favors in a West Virginia river town in the fall, with a gold-domed Capitol, two rivers and seven bridges.
 
+**Time Served Remastered**. Stand trial, do the time and get out, or work the block as an officer. Time Served with real rooms, a real courtroom and the grounds outside.
+
 Part of [J@ck's Projects](https://jorj1989f.github.io/JORJ1989F10/).
 
 | Title | Folder | Size | First version |
@@ -16,6 +18,7 @@ Part of [J@ck's Projects](https://jorj1989f.github.io/JORJ1989F10/).
 | Hollow Woods Remastered | `games/hollow-woods-4k/` | 41 MB | [Hollow Woods](https://jorj1989f.github.io/JORJ1989F06/games/hollow-woods/) |
 | Neon Borough Remastered | `games/neon-borough-remastered/` | 4 MB + 36 MB | [Neon Borough](https://jorj1989f.github.io/JORJ1989F08/games/neon-borough/) |
 | Liberty ’95 Remastered | `games/liberty-95-remastered/` | 4 MB + 36 MB | [Liberty ’95](https://jorj1989f.github.io/JORJ1989F03/games/liberty-95/) |
+| Time Served Remastered | `games/time-served-remastered/` | 3 MB + 36 MB | [Time Served](https://jorj1989f.github.io/JORJ1989F03/games/time-served/) |
 
 ## Turn the site on
 
