@@ -1,8 +1,15 @@
-# JORJ1989F11: Lodgepole
+# JORJ1989F11: Lodgepole and Hollow Woods Remastered
 
-Live off grid in a ten-by-ten log cabin with a dog named Tick. Hunt, fish, trap, cook, build and explore through four seasons.
+**Lodgepole**. Live off grid in a ten-by-ten log cabin with a dog named Tick. Hunt, fish, trap, cook, build and explore through four seasons.
 
-Part of [J@ck's Projects](https://jorj1989f.github.io/JORJ1989F10/). The game is in `games/lodgepole/`.
+**Hollow Woods Remastered**. A boy, a firefly and the long way through the dark. All 75 levels of the shadow platformer, rebuilt as real 3D places.
+
+Part of [J@ck's Projects](https://jorj1989f.github.io/JORJ1989F10/).
+
+| Title | Folder | Size | First version |
+| --- | --- | --- | --- |
+| Lodgepole | `games/lodgepole/` | 28 MB |  |
+| Hollow Woods Remastered | `games/hollow-woods-4k/` | 41 MB | [Hollow Woods](https://jorj1989f.github.io/JORJ1989F06/games/hollow-woods/) |
 
 ## Turn the site on
 
@@ -10,6 +17,6 @@ Part of [J@ck's Projects](https://jorj1989f.github.io/JORJ1989F10/). The game is
 2. Under **Branch**, choose **main** and **/ (root)**, then **Save**.
 3. After a few minutes it is at https://jorj1989f.github.io/JORJ1989F11/
 
-Licenses for the textures, letters and code it uses are in `games/lodgepole/LICENSES.txt`.
+Each game's folder has a `LICENSES.txt` for the pictures, models, letters and code it uses.
 
 Produced by Jack Orville Rose Jr
