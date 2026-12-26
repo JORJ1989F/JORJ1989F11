@@ -10,6 +10,8 @@
 
 **Time Served Remastered**. Stand trial, do the time and get out, or work the block as an officer. Time Served with real rooms, a real courtroom and the grounds outside.
 
+**Beta versions**. Neon Borough, Liberty ’95 and Time Served Remastered with everybody as a stuffed animal: real fur, button eyes, the same jobs and the same prison. Each has a switch back to people.
+
 Part of [J@ck's Projects](https://jorj1989f.github.io/JORJ1989F10/).
 
 | Title | Folder | Size | First version |
@@ -19,6 +21,9 @@ Part of [J@ck's Projects](https://jorj1989f.github.io/JORJ1989F10/).
 | Neon Borough Remastered | `games/neon-borough-remastered/` | 4 MB + 36 MB | [Neon Borough](https://jorj1989f.github.io/JORJ1989F08/games/neon-borough/) |
 | Liberty ’95 Remastered | `games/liberty-95-remastered/` | 4 MB + 36 MB | [Liberty ’95](https://jorj1989f.github.io/JORJ1989F03/games/liberty-95/) |
 | Time Served Remastered | `games/time-served-remastered/` | 3 MB + 36 MB | [Time Served](https://jorj1989f.github.io/JORJ1989F03/games/time-served/) |
+| Neon Borough Remastered Beta | `games/neon-borough-remastered-beta/` | 4 MB + 45 MB | [Neon Borough](https://jorj1989f.github.io/JORJ1989F08/games/neon-borough/) |
+| Liberty ’95 Remastered Beta | `games/liberty-95-remastered-beta/` | 4 MB + 45 MB | [Liberty ’95](https://jorj1989f.github.io/JORJ1989F03/games/liberty-95/) |
+| Time Served Remastered Beta | `games/time-served-remastered-beta/` | 4 MB + 45 MB | [Time Served](https://jorj1989f.github.io/JORJ1989F03/games/time-served/) |
 
 ## Turn the site on
 
