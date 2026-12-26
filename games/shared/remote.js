@@ -3,7 +3,7 @@
    <script src="../shared/remote.js" data-dir="threadbare" data-paths="music/"></script> */
 (() => {
   const me = document.currentScript, dir = me.dataset.dir, paths = me.dataset.paths.split(' ');
-  const root = new URL(me.dataset.root || './', location.href).href, BASE = 'https://raw.githubusercontent.com/jorj1989f/jorj1989f/game-data/' + dir + '/', keep = (me.dataset.keep || '').split(' ').filter(Boolean);
+  const root = new URL(me.dataset.root || './', location.href).href, BASE = 'https://raw.githubusercontent.com/jorj1989f/jorj1989f08/game-data/' + dir + '/', keep = (me.dataset.keep || '').split(' ').filter(Boolean);
   const TYPES = { wasm: 'application/wasm', mp3: 'audio/mpeg', wav: 'audio/wav', mp4: 'video/mp4', pdf: 'application/pdf', json: 'application/json', txt: 'text/plain' };
   const type = u => TYPES[u.split(/[?#]/)[0].split('.').pop()] || 'application/octet-stream';
   const map = u => { try { const h = new URL(u, document.baseURI).href; if (!h.startsWith(root)) return null; const p = h.slice(root.length); return paths.some(x => p.startsWith(x)) && !keep.some(x => p.startsWith(x)) ? BASE + p : null; } catch (e) { return null; } };
