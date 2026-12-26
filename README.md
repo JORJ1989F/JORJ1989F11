@@ -1,6 +1,6 @@
 # JORJ1989F11: Green Hill and the newest remasters
 
-**Green Hill**. Live off grid in a ten-by-ten log cabin with a dog named Tick. Hunt, fish, trap, cook, garden, build and explore two valleys through four seasons.
+**Green Hill**. Live off grid in a ten-by-ten log cabin with a dog named Tick and a bay mare. Hunt, fish, trap, cook, garden, build, ride and explore two valleys through four seasons. On the third night somebody comes for the dog, and you go up and get him back.
 
 **Hollow Woods Remastered**. A boy, a firefly and the long way through the dark. All 75 levels of the shadow platformer, rebuilt as real 3D places.
 
