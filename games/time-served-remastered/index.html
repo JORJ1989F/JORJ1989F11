@@ -15,6 +15,8 @@
 <link rel="modulepreload" href="../shared/city/js/actor.js">
 <link rel="modulepreload" href="../shared/streetlife/gait.js">
 <link rel="modulepreload" href="../shared/streetlife/folk.js">
+<link rel="modulepreload" href="../shared/streetlife/toys.js">
+<link rel="modulepreload" href="../shared/streetlife/toyactor.js">
 <link rel="modulepreload" href="../shared/city/lib/jsm/libs/meshopt_decoder.module.js">
 <link rel="modulepreload" href="../shared/city/js/core.js">
 <link rel="modulepreload" href="../shared/city/js/build.js">
@@ -41,10 +43,34 @@
 <link rel="modulepreload" href="../shared/city/lib/jsm/shaders/OutputShader.js">
 <link rel="preload" as="font" type="font/woff2" href="./fonts/public-sans.woff2" crossorigin>
 <link rel="prefetch" href="./light.webp" fetchpriority="high">
-<link rel="prefetch" href="../shared/city/assets/tomas_lo.glb">
-<link rel="prefetch" href="../shared/city/assets/ines.glb">
 <link rel="prefetch" href="../shared/streetlife/people/moves.bin">
 <link rel="prefetch" href="../shared/streetlife/people/rest.json">
+<link rel="prefetch" href="../shared/streetlife/toys/toys.json">
+<link rel="prefetch" href="../shared/streetlife/toys/u_bear.bin">
+<link rel="prefetch" href="../shared/streetlife/toys/u_fox.bin">
+<link rel="prefetch" href="../shared/streetlife/toys/u_rabbit.bin">
+<link rel="prefetch" href="../shared/streetlife/toys/u_cat.bin">
+<link rel="prefetch" href="../shared/streetlife/toys/u_panda.bin">
+<link rel="prefetch" href="../shared/streetlife/toys/u_frog.bin">
+<link rel="prefetch" href="../shared/streetlife/toys/u_penguin.bin">
+<link rel="prefetch" href="../shared/streetlife/toys/u_elephant.bin">
+<link rel="prefetch" href="../shared/streetlife/toys/u_lion.bin">
+<link rel="prefetch" href="../shared/streetlife/toys/u_tiger.bin">
+<link rel="prefetch" href="../shared/streetlife/toys/u_pig.bin">
+<link rel="prefetch" href="../shared/streetlife/toys/u_mouse.bin">
+<link rel="prefetch" href="../shared/streetlife/toys/u_sheep.bin">
+<link rel="prefetch" href="../shared/streetlife/toys/u_koala.bin">
+<link rel="prefetch" href="../shared/streetlife/toys/u_monkey.bin">
+<link rel="prefetch" href="../shared/streetlife/toys/u_raccoon.bin">
+<link rel="prefetch" href="../shared/streetlife/toys/u_wolf.bin">
+<link rel="prefetch" href="../shared/streetlife/toys/u_owl.bin">
+<link rel="prefetch" href="../shared/streetlife/toys/u_hippo.bin">
+<link rel="prefetch" href="../shared/streetlife/toys/u_cow.bin">
+<link rel="prefetch" href="../shared/streetlife/toys/u_badger.bin">
+<link rel="prefetch" href="../shared/streetlife/toys/u_spaniel.bin">
+<link rel="prefetch" href="../shared/streetlife/toys/patrol.bin">
+<link rel="prefetch" href="../shared/streetlife/toys/g_bear.bin">
+<link rel="prefetch" href="../shared/streetlife/toys/g_tiger.bin">
 <link rel="preload" as="image" href="../shared/city/assets/noise.jpg" crossorigin fetchpriority="low">
 <link rel="preload" as="image" href="../shared/city/assets/block_c.webp" crossorigin fetchpriority="low">
 <link rel="preload" as="image" href="../shared/city/assets/block_n.webp" crossorigin fetchpriority="low">
@@ -74,27 +100,6 @@
 <link rel="preload" as="image" href="../shared/city/assets/stone_n.webp" crossorigin fetchpriority="low">
 <link rel="preload" as="image" href="../shared/city/assets/gravel_c.webp" crossorigin fetchpriority="low">
 <link rel="preload" as="image" href="../shared/city/assets/gravel_n.webp" crossorigin fetchpriority="low">
-<link rel="prefetch" href="../shared/city/assets/arlo.glb">
-<link rel="prefetch" href="../shared/city/assets/tomas.glb">
-<link rel="preload" as="image" href="../shared/city/assets/skin_tomas.jpg" crossorigin fetchpriority="low">
-<link rel="preload" as="image" href="../shared/city/assets/skin_ines.jpg" crossorigin fetchpriority="low">
-<link rel="preload" as="image" href="../shared/city/assets/skin_arlo.jpg" crossorigin fetchpriority="low">
-<link rel="preload" as="image" href="../shared/city/assets/skin_ines_n.webp" crossorigin fetchpriority="low">
-<link rel="preload" as="image" href="../shared/city/assets/skin_tomas_n.webp" crossorigin fetchpriority="low">
-<link rel="preload" as="image" href="../shared/city/assets/skin_arlo_n.webp" crossorigin fetchpriority="low">
-<link rel="preload" as="image" href="../shared/city/assets/skin_ines_r.webp" crossorigin fetchpriority="low">
-<link rel="preload" as="image" href="../shared/city/assets/skin_tomas_r.webp" crossorigin fetchpriority="low">
-<link rel="preload" as="image" href="../shared/city/assets/skin_arlo_r.webp" crossorigin fetchpriority="low">
-<link rel="preload" as="image" href="../shared/city/assets/eye.jpg" crossorigin fetchpriority="low">
-<link rel="prefetch" href="../shared/city/assets/mei.glb">
-<link rel="prefetch" href="../shared/city/assets/osei.glb">
-<link rel="preload" as="image" href="../shared/city/assets/wrinkle.jpg" crossorigin fetchpriority="low">
-<link rel="preload" as="image" href="../shared/city/assets/skin_mei.jpg" crossorigin fetchpriority="low">
-<link rel="preload" as="image" href="../shared/city/assets/skin_osei.jpg" crossorigin fetchpriority="low">
-<link rel="preload" as="image" href="../shared/city/assets/skin_osei_n.webp" crossorigin fetchpriority="low">
-<link rel="preload" as="image" href="../shared/city/assets/skin_mei_n.webp" crossorigin fetchpriority="low">
-<link rel="preload" as="image" href="../shared/city/assets/skin_mei_r.webp" crossorigin fetchpriority="low">
-<link rel="preload" as="image" href="../shared/city/assets/skin_osei_r.webp" crossorigin fetchpriority="low">
 <script>/* keeps downloaded files for the next visit, see speed-sw.js */if(/\.github\.io$/.test(location.hostname)&&'serviceWorker'in navigator)addEventListener('load',function(){setTimeout(function(){navigator.serviceWorker.register('../speed-sw.js',{scope:'./'}).then(function(){return navigator.serviceWorker.ready}).then(function(r){setTimeout(function(){r.active&&r.active.postMessage({keep:performance.getEntriesByType('resource').map(function(e){return e.name})})},4000)}).catch(function(){})},2500)})</script>
 <!-- /speed -->
 <!-- speed: files asked for early, all together -->
@@ -151,7 +156,7 @@
   <div class="tbs" role="tablist"><button type="button" class="tb on" data-t="you" role="tab" aria-selected="true">You</button><button type="button" class="tb" data-t="place" role="tab" aria-selected="false">Place</button><button type="button" class="tb" data-t="more" role="tab" aria-selected="false">Options</button></div>
   <div class="pane" data-p="you">
    <div class="two"><label class="f">Name<input id="nm" value="Alex Doe" maxlength="30"></label><label class="f sm">Age<input id="ag" type="number" min="18" max="85" value="30"></label></div>
-   <div class="f">Skin tone<div class="sw" id="pskin"></div></div><div class="f">Hair<div class="ch" id="phair"></div></div><div class="f">Build<div class="ch" id="pbuild"></div></div>
+   <div class="f" hidden>Animal<div class="ch" id="panimal"></div></div><div class="f">Skin tone<div class="sw" id="pskin"></div></div><div class="f">Hair<div class="ch" id="phair"></div></div><div class="f">Build<div class="ch" id="pbuild"></div></div>
    <label class="f">Height, <output id="hto"></output><input id="pht" type="range" min="58" max="80" step="1"></label><label class="ck"><input type="checkbox" id="pbeard"> Beard</label>
    <select id="sk" hidden><option value="0">1</option><option value="1">2</option><option value="2" selected>3</option><option value="3">4</option><option value="4">5</option><option value="5">6</option><option value="6">7</option><option value="7">8</option></select><select id="role" hidden><option value="prisoner">Prisoner</option><option value="guard">Officer</option></select></div>
   <div class="pane" data-p="place" hidden><div class="two"><label class="f">State<select id="st"></select></label><label class="f">Facility for<select id="gd"><option value="M">Men</option><option value="F">Women</option></select></label></div>
