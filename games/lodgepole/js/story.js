@@ -25,7 +25,7 @@ export const DIARY = {
   them: [
     'There are people I should have called. You put it off a week, and then it is a year, and then calling is a bigger thing than not calling.',
     'I was not easy to live with. I would say that to their faces now. It has taken me about this long to be able to say it to a camera.',
-    'You lose a house and a business and you think that is the bottom. That is just furniture. It is who quits saying your name.',
+    'You lose a job and then a house and you think that is the bottom. That is just furniture. It is who quits saying your name.',
     'I dreamed we were all at a table. Nothing happened in it. Somebody passed the bread. I woke up and could not breathe right for a while.',
     'I do not want anybody feeling sorry for me. I want somebody to know I was here, is all. That I did it right, some days.',
     'If you are watching this then I guess it got to you. I kept your picture dry. I want you to know that.'] };
