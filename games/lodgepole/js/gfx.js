@@ -10,12 +10,12 @@ export const U = {
   uFog: { value: new THREE.Vector4(.0002, .03, 0, 1 / 9000) }, uCover: { value: .3 }, uCloudOff: { value: new THREE.Vector2() },
   uCab: { value: new THREE.Vector4(0, 0, 1, 0) }, uCabB: { value: new THREE.Vector4(2.6, 0, 2.1, 3) },
   uWin: { value: [new THREE.Vector4(), new THREE.Vector4(), new THREE.Vector4()] },
-  uPIn: { value: [1, 0, .5] }, uNoise: { value: null }, uHz: { value: null }, uWinG: { value: new THREE.Vector3() }, uCanopy: { value: null }, uEnvI: { value: 1 }, uYear: { value: 1 },
+  uPIn: { value: [1, 0, .5] }, uNoise: { value: null }, uHz: { value: null }, uWinG: { value: new THREE.Vector3() }, uCanopy: { value: null }, uEnvI: { value: 1 }, uYear: { value: 1 }, uSet: { value: 0 },
   uGrassA: { value: new THREE.Color() }, uGrassB: { value: new THREE.Color() }, uDry: { value: 0 }, uLeaf: { value: new THREE.Color() }, uLeafAmt: { value: 1 }, uGreen: { value: new THREE.Color(1, 1, 1) },
 };
 
 const COMMON = /* glsl */`
-uniform float uTime,uWet,uCover,uEnvI,uYear; uniform vec4 uWind,uSnow,uFog,uCab,uCabB,uWin[3]; uniform vec3 uSunDir,uSunCol,uLightDir; uniform vec2 uCloudOff; uniform sampler2D uSky,uNoise,uCanopy,uHz; uniform float uPIn[3]; uniform vec3 uWinG; uniform vec4 uRmA[4],uRmB[4];
+uniform float uTime,uWet,uCover,uEnvI,uYear,uSet; uniform vec4 uWind,uSnow,uFog,uCab,uCabB,uWin[3]; uniform vec3 uSunDir,uSunCol,uLightDir; uniform vec2 uCloudOff; uniform sampler2D uSky,uNoise,uCanopy,uHz; uniform float uPIn[3]; uniform vec3 uWinG; uniform vec4 uRmA[4],uRmB[4];
 float roomIn(vec3 p){float r=0.;for(int i=0;i<4;i++){vec2 q=p.xz-uRmA[i].xy;q=vec2(uRmA[i].z*q.x-uRmA[i].w*q.y,uRmA[i].w*q.x+uRmA[i].z*q.y);vec2 e=uRmB[i].xy-abs(q);r=max(r,smoothstep(-.02,.35,min(e.x,e.y))*step(uRmB[i].z,p.y)*step(p.y,uRmB[i].w));}return r;}
 
 float ign(vec2 p){return fract(52.9829189*fract(dot(p,vec2(.06711056,.00583715))));}
@@ -76,7 +76,7 @@ float k=smoothstep(1.-s,1.35-s,wN.y*.75+n*.35)*(1.-max(insideF,shel(vWP)*.94))*s
 float w=uWet*(1.-max(insideF,shel(vWP)*.8))*(1.-k);diffuseColor.rgb*=1.-.38*w;roughnessFactor=mix(roughnessFactor,.32,w*.7*clamp(wN.y+.35,0.,1.));}` : ''));
     f = f.replace('#include <lights_fragment_begin>', LB);
     f = f.replace('#include <aomap_fragment>', `#include <aomap_fragment>
-{float a=mix(uEnvI,cabAmb(vWP),insideF)*aoF;${o.canopy ? `vec4 cn=texture2D(uCanopy,vWP.xz*vec2(.00048828125,.0009765625)+vec2(.25,.5));a*=1.-.62*cn.r;` : ''}a*=vWP.y<-60.?(distance(vWP,cameraPosition)<1.2?.06:.007):1.-.70*roomIn(vWP);
+{float a=mix(uEnvI,cabAmb(vWP),insideF)*aoF;${o.canopy ? `vec4 cn=texture2D(uCanopy,vWP.xz*vec2(.00048828125,.0009765625)+vec2(.25,.5));a*=1.-.62*cn.r;` : ''}a*=vWP.y<-60.?(uSet>.5?1.:distance(vWP,cameraPosition)<1.2?.06:.007):1.-.70*roomIn(vWP);
 reflectedLight.indirectDiffuse*=a*mix(vec3(1.),vec3(1.42,1.02,.66),insideF);reflectedLight.indirectSpecular*=a*mix(1.,.5,insideF);${o.foliage !== undefined ? 'reflectedLight.indirectSpecular*=.10;reflectedLight.directSpecular=min(reflectedLight.directSpecular*.22,uSunCol*.02+vec3(.02));' : ''}}
 if(uWinG.r>.001&&insideF<.5){vec2 q=vWP.xz-uCab.xy;if(dot(q,q)<200.){q=vec2(uCab.z*q.x-uCab.w*q.y,uCab.w*q.x+uCab.z*q.y);vec3 l=vec3(q.x,vWP.y-uCabB.y,q.y),nW=inverseTransformDirection(normal,viewMatrix),nl=vec3(uCab.z*nW.x-uCab.w*nW.z,nW.y,uCab.w*nW.x+uCab.z*nW.z);float e=0.;for(int i=0;i<3;i++){vec3 r=uWin[i].xyz-l;float d2=dot(r,r),fc=max(i==1?-r.x:-r.z,0.);e+=uWin[i].w*fc*max(dot(nl,r)+.22*sqrt(d2),0.)/(d2*d2+.35);}reflectedLight.indirectDiffuse+=diffuseColor.rgb*uWinG*e;}}` + (o.flight || ''));
     f = f.replace('#include <fog_fragment>', 'gl_FragColor.rgb=min(fogIt(gl_FragColor.rgb,vWP),vec3(60.));');
