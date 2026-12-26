@@ -10,16 +10,16 @@ const PAR = { spine: 'hips', chest: 'spine', neck: 'chest', head: 'neck', jaw: '
 const Q4 = () => new THREE.Quaternion(), E3 = new THREE.Euler(), eq = (q, x, y, z, o = 'YXZ') => q.setFromEuler(E3.set(x, y, z, o));
 const tv = [...Array(12)].map(() => V(0, 0, 0)), tq = [...Array(8)].map(Q4), mA = new THREE.Matrix4(), ONE = V(1, 1, 1), YUP = V(0, 1, 0);
 export function folkMat() {
-  const u = { uTone: { value: new THREE.Color(1, 1, 1) }, uCl: { value: new THREE.Color(.11, .085, .055) }, uShine: { value: 0 }, uFade: { value: 0 } };
+  const u = { uTone: { value: new THREE.Color(1, 1, 1) }, uCl: { value: new THREE.Color(.11, .085, .055) }, uShine: { value: 0 }, uFade: { value: 0 }, uCoat: { value: 0 } };
   const m = patch(new THREE.MeshStandardMaterial({ roughness: .7, side: THREE.DoubleSide, shadowSide: THREE.FrontSide }), { key: 'folk', snow: 0, canopy: 1, uniforms: u, vpars: 'attribute vec4 aC,aG;varying vec3 vC,vR;varying float vG;', vmain: 'vC=aC.rgb;vR=position;vG=aG.w;',
-    fpars: `varying vec3 vC,vR;varying float vG;uniform vec3 uTone,uCl;uniform float uShine,uFade;float gH,gR_,gEy;
+    fpars: `varying vec3 vC,vR;varying float vG;uniform vec3 uTone,uCl;uniform float uShine,uFade,uCoat;float gH,gR_,gEy;
 float n3(vec3 p,float s){return texture2D(uNoise,p.xy*s+p.z*s*.7).r*.5+texture2D(uNoise,p.zy*s*1.07+p.x*s*.6+.37).g*.5;}
 vec3 bumpN(vec3 N,float h){vec3 dx=dFdx(-vViewPosition),dy=dFdy(-vViewPosition),a=cross(dy,N),b=cross(N,dx);float d=dot(dx,a);vec3 g=sign(d)*(dFdx(h)*a+dFdy(h)*b);return normalize(abs(d)*N-g);}`,
-    fcolor: `{if(uFade>.01){float q=fract(52.98*fract(dot(floor(gl_FragCoord.xy),vec2(.0671,.00584))));if(q<uFade)discard;}float a=n3(vR,1.1),b=n3(vR,4.3),c=n3(vR,15.);vec3 k=vC;gH=0.;gR_=.62;gEy=0.;
-if(vG>.82){gR_=.06;gEy=1.;k*=.9;}
-else if(vG>.35){k*=vec3(.95,.84,.58)*(.55+.6*b);gR_=.32;}
-else if(vG<-.78){float w=sin(vR.x*1500.)*sin(vR.y*1500.),f=1.-smoothstep(.0004,.0016,fwidth(vR.y));k=uCl*(.35+1.15*b*a*1.9)*(1.+.28*w*f);k=mix(k,vec3(.045,.032,.022),smoothstep(.52,.74,a)*.8);gR_=.97;gH=(c-.5)*.006+w*.0002*f;}
-else if(vG<-.28){float s=texture2D(uNoise,vec2(atan(vR.z,vR.x)*3.2,vR.y*.7)).r;k*=.35+1.35*s;gR_=.72;gH=s*.004;}
+    fcolor: `{if(uFade>.01){float q=fract(52.98*fract(dot(floor(gl_FragCoord.xy),vec2(.0671,.00584))));if(q<uFade)discard;}float a=n3(vR,1.1),b=n3(vR,4.3),c=n3(vR,15.);vec3 k=vC;gH=0.;gR_=.62;gEy=0.;float g_=vG;if(uCoat>.5&&vG>-.28&&vG<.35&&vR.y>.42&&vR.y<2.19&&abs(vR.x)<.71)g_=-1.;
+if(g_>.82){gR_=.06;gEy=1.;k*=.9;}
+else if(g_>.35){k*=vec3(.95,.84,.58)*(.55+.6*b);gR_=.32;}
+else if(g_<-.78){float w=sin(vR.x*1500.)*sin(vR.y*1500.),f=1.-smoothstep(.0004,.0016,fwidth(vR.y));k=uCl*(.35+1.15*b*a*1.9)*(1.+.28*w*f);k=mix(k,vec3(.045,.032,.022),smoothstep(.52,.74,a)*.8);gR_=.97;gH=(c-.5)*.006+w*.0002*f;}
+else if(g_<-.28){float s=texture2D(uNoise,vec2(atan(vR.z,vR.x)*3.2,vR.y*.7)).r;k*=.35+1.35*s;gR_=.72;gH=s*.004;}
 else{k*=uTone;float v=1.-abs(a-.5)*10.;k*=.72+.56*b;k=mix(k,k*vec3(1.18,.78,.72),smoothstep(.45,.70,b)*.5);k=mix(k,k*vec3(.66,.80,.90),clamp(v,0.,1.)*.45);float d=smoothstep(.44,.80,a*.55+c*.35+.24*(1.-smoothstep(.0,.62,vR.y)));k=mix(k,vec3(.050,.034,.021),d*.82);gR_=mix(.50,.88,d);gH=(c-.5)*.0032+(b-.5)*.0045;}
 diffuseColor.rgb=k;}`, fnormal: 'normal=bumpN(normal,gH);roughnessFactor=gR_;', flight: `if(gEy>.5){float f=pow(clamp(dot(normal,normalize(vViewPosition)),0.,1.),3.);reflectedLight.directDiffuse+=vec3(1.,.86,.52)*uShine*f;}` });
   m.userData.u = u; return m;
