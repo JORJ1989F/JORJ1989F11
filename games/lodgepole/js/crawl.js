@@ -2,7 +2,7 @@
 import * as THREE from 'three';
 import { U, patch } from './gfx.js';
 import { clamp, lerp, ss, V, noise, rng, Geo, tube, merge, mat4 } from './util.js';
-import { height, waterDepth, meadow, forest, slope, lakeS, creekNear, creek, LAKE } from './world.js';
+import { height, waterDepth, meadow, forest, slope, lakeS, creekNear, creek, LAKE, LOON, inW } from './world.js';
 import { colored, lathe } from './flora.js';
 import { site } from './sites.js';
 const R = Math.random, D2 = (a, b) => Math.hypot(a.x - b.x, a.z - b.z), H = Math.PI / 2;

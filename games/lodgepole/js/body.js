@@ -9,12 +9,12 @@ const R = Math.random;
 export const PARTS = { armL: 'Left arm', armR: 'Right arm', legL: 'Left leg', legR: 'Right leg', body: 'Body', head: 'Head' };
 // name, what it is doing to you, what helps (best first), how long it runs in hours if you leave it
 export const AFF = {
-  cut: ['Cut', 'Losing blood. Dress it.', ['yarrowD', 'usneaD', 'psalve', 'bandage'], 0],
-  bite: ['Deep bite', 'Torn and dirty. It will go bad if you leave it.', ['usneaD', 'yarrowD', 'psalve', 'bandage'], 0],
+  cut: ['Cut', 'Losing blood. Dress it.', ['yarrowD', 'usneaD', 'psalve', 'shine', 'bandage'], 0],
+  bite: ['Deep bite', 'Torn and dirty. It will go bad if you leave it.', ['usneaD', 'shine', 'yarrowD', 'psalve', 'bandage'], 0],
   burn: ['Burn', 'Keep it covered and clean.', ['honey', 'psalve', 'plantainD', 'bandage'], 40],
   sprain: ['Sprained ankle', 'You are slow until it heals.', ['splint', 'salve', 'bandage'], 34],
-  rash: ['Poison oak', 'It itches so much you cannot think.', ['plantainD', 'salve'], 36],
-  sting: ['Sting', 'Sore, hot and swollen.', ['plantainD', 'salve'], 6],
+  rash: ['Poison oak', 'It itches so much you cannot think.', ['mud', 'plantainD', 'salve'], 36],
+  sting: ['Sting', 'Sore, hot and swollen.', ['mud', 'plantainD', 'salve'], 6],
   spines: ['Spines in the skin', 'Broken off in you. Dig them out.', ['pull', 'psalve'], 30],
   tickbite: ['Tick', 'Head down and feeding. Get it out before a day goes by.', ['pull'], 0],
   leech: ['Leech', 'Fat and getting fatter.', ['pull'], 7],
@@ -28,7 +28,7 @@ export const AFF = {
   toxin: ['Poisoned', 'It is in you now. Charcoal, water, and hope.', ['coalw'], 14],
   scurvy: ['Scurvy', 'Your gums bleed and old cuts are opening. Berries, rosehips, needle tea.', [], 0]
 };
-export const CUREN = { draught: ['Drink the draught', 1.4], pull: ['Pull it out', 1.6], bandage: ['Bandage', 1.2], yarrowD: ['Yarrow dressing', 1.2], usneaD: ['Old man’s beard dressing', 1.2], plantainD: ['Plantain dressing', 1.2], psalve: ['Pitch salve', 1.2], salve: ['Arnica salve', 1.2], honey: ['Honey', 1.2], splint: ['Splint', 2], antivenin: ['Antivenin', 2.4], pills: ['Antibiotics', .6], ogtea: ['Oregon grape tea', 1], wtea: ['Willow tea', 1], tea: ['Pine-needle tea', 1], coalw: ['Charcoal water', 1.2] };
+export const CUREN = { draught: ['Drink the draught', 1.4], pull: ['Pull it out', 1.6], bandage: ['Bandage', 1.2], yarrowD: ['Yarrow dressing', 1.2], usneaD: ['Old man’s beard dressing', 1.2], plantainD: ['Plantain dressing', 1.2], psalve: ['Pitch salve', 1.2], salve: ['Arnica salve', 1.2], honey: ['Honey', 1.2], shine: ['Jar of shine', 1.4], mud: ['Hot-spring mud', 1.4], splint: ['Splint', 2], antivenin: ['Antivenin', 2.4], pills: ['Antibiotics', .6], ogtea: ['Oregon grape tea', 1], wtea: ['Willow tea', 1], tea: ['Pine-needle tea', 1], coalw: ['Charcoal water', 1.2] };
 const TRUNK = { sick: 1, gut: 1, fever: 1, spot: 1, toxin: 1, scurvy: 1 };
 // clothes: slot, warmth, how much wind it stops, how much water it turns, mended with
 export const WEAR = {
@@ -52,7 +52,7 @@ export const Body = {
     else if (c === 'draught') done('It glows a little going down. By the time you have the cap back on you are sweating it out.');
     else if (c === 'ogtea') done('Bitter as sin. Your stomach goes quiet.'); else if (c === 'coalw') { j.sev -= 1.2; j.coal = true; if (j.sev <= 0) done('Black water, grit and all. You keep it down.'); else this.note('Black water, grit and all. You keep it down. Now you wait.', 'good'); }
     else if (c === 'wtea' || c === 'tea') { s.ease = 9; j.sev -= .5; if (j.sev <= 0) done('It breaks.'); else this.note('It takes the edge off.', 'good'); } else if (c === 'splint') { j.dressed = true; j.splint = true; this.note('Tied off. You can put weight on it.', 'good'); }
-    else { j.dressed = c; if (c === 'usneaD' || c === 'honey' || c === 'yarrowD' || c === 'psalve') { j.safe = true; if (c === 'usneaD' || c === 'honey') { j.inf = false; j.clean = true; } } if (c === 'salve') { j.salve = true; j.sev -= 1; if (j.sev <= 0) return done('It stings, so it must be working.'), true; } j.hd = 0; this.note({ bandage: 'Dressed.', yarrowD: 'The bleeding slows, then stops.', usneaD: 'Packed and tied. It will stay clean now.', plantainD: 'Cool. You could cry.', psalve: 'Sealed over like a scar on a pine.', honey: 'Sticky, and it works.', salve: 'It stings, so it must be working.' }[c] || 'Dressed.', 'good'); }
+    else { j.dressed = c; if (c === 'usneaD' || c === 'honey' || c === 'yarrowD' || c === 'psalve' || c === 'shine') { j.safe = true; if (c === 'usneaD' || c === 'honey' || c === 'shine') { j.inf = false; j.clean = true; } } if (c === 'salve') { j.salve = true; j.sev -= 1; if (j.sev <= 0) return done('It stings, so it must be working.'), true; } j.hd = 0; this.note({ bandage: 'Dressed.', yarrowD: 'The bleeding slows, then stops.', usneaD: 'Packed and tied. It will stay clean now.', plantainD: 'Cool. You could cry.', psalve: 'Sealed over like a scar on a pine.', honey: 'Sticky, and it works.', shine: 'You say something Tick has not heard before. It is clean, though.', mud: 'It draws the heat right out.', salve: 'It stings, so it must be working.' }[c] || 'Dressed.', 'good'); }
     if (c === 'bandage' || c === 'tea') { } this.snd.pick(); return true;
   },
   treat(i, k) { const j = this.s.inj[i]; if (!j) return; if (k === 'heal') k = this.cures(j).find(q => q[1])?.[0]; if (k && this.cure(j, k)) this.ui.refresh(); },

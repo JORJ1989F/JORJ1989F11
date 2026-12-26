@@ -36,7 +36,7 @@ vec3 v=normalize(vec3(uWind.x*uWind.z*.22,-1.,uWind.y*uWind.z*.22));vec3 s=norma
 #elif K==1
 vec4 mv=viewMatrix*vec4(p,1.);mv.xy+=position.xy*(.009+.014*o.w)*(1.+L*.03);gl_Position=projectionMatrix*mv;
 #else
-float a=uT*(1.5+o.w*2.)+o.x*20.,b=uT*(1.2+o.y*2.)+o.z*20.;vec3 X=vec3(cos(a),sin(a)*.4,sin(a)),Y=normalize(cross(X,vec3(sin(b),cos(b),.3)));vec4 q=texture2D(uCanopy,p.xz/1024.+.5);vA*=smoothstep(.12,.5,q.g+textureLod(uCanopy,(p.xz+6.)/1024.+.5,2.).g);p+=(normalize(X)*position.x+Y*position.y)*.028;gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);
+float a=uT*(1.5+o.w*2.)+o.x*20.,b=uT*(1.2+o.y*2.)+o.z*20.;vec3 X=vec3(cos(a),sin(a)*.4,sin(a)),Y=normalize(cross(X,vec3(sin(b),cos(b),.3)));vec4 q=texture2D(uCanopy,p.xz*vec2(.00048828125,.0009765625)+vec2(.25,.5));vA*=smoothstep(.12,.5,q.g+textureLod(uCanopy,(p.xz+6.)*vec2(.00048828125,.0009765625)+vec2(.25,.5),2.).g);p+=(normalize(X)*position.x+Y*position.y)*.028;gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);
 #endif
 if(vA<.01)gl_Position=vec4(2.,2.,2.,1.);}`, fragmentShader: COMMON + `varying vec2 u;varying float vA,vR;varying vec3 vWP,vL;uniform vec3 uLeaf;void main(){
 #if K==0
