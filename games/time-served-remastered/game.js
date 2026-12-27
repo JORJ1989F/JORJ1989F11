@@ -23,7 +23,7 @@ document.documentElement.style.fontSize=CFG.text+'px';
 // ===================== RENDERER / SCENE =====================
 const canvas=$('#c');
 const renderer=new THREE.WebGLRenderer({canvas,antialias:true});
-const prTop=()=>CFG.picture==='4k'?3840/Math.max(innerWidth,innerHeight):CFG.picture==='light'?Math.min(devicePixelRatio,1):Math.min(devicePixelRatio,1.75);renderer.setPixelRatio(prTop());renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+const prTop=()=>CFG.picture==='4k'?3840/Math.max(innerWidth,innerHeight):CFG.picture==='light'?Math.min(devicePixelRatio,1):Math.min(devicePixelRatio,1.75,Math.max(.5,Math.sqrt(8e5/Math.max(1,innerWidth*innerHeight))));renderer.setPixelRatio(prTop());renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.AgXToneMapping;
 const scene=new THREE.Scene();scene.background=new THREE.Color(0x1a1d22);scene.fog=new THREE.Fog(0x1a1d22,30,90);
 const camera=new THREE.PerspectiveCamera(65,1,0.05,900);
@@ -31,7 +31,7 @@ const auxCams=[0,1,2,3].map(()=>new THREE.PerspectiveCamera(70,1,0.05,200));
 function resize(){renderer.setSize(innerWidth,innerHeight,false);camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix()}
 addEventListener('resize',resize);resize();
 const hemi=new THREE.HemisphereLight(0xdfe8ff,0x40362c,0.9);scene.add(hemi);
-const sun=new THREE.DirectionalLight(0xfff2dd,1.4);sun.position.set(20,30,10);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);
+const sun=new THREE.DirectionalLight(0xfff2dd,1.4);sun.position.set(20,30,10);sun.castShadow=true;sun.shadow.mapSize.set(1024, 1024);
 Object.assign(sun.shadow.camera,{left:-40,right:40,top:40,bottom:-40,far:120});scene.add(sun);scene.add(sun.target);
 const indoor=new THREE.AmbientLight(0xcfd8e0,0.35);scene.add(indoor);
 
@@ -385,7 +385,7 @@ const CINE=(()=>{const ok=renderer.capabilities.isWebGL2;if(!ok)return{ok:false}
       vec3 q_=clamp(gl_FragColor.rgb,0.,1.);q_=mix(q_,q_*q_*(3.-2.*q_),.55);float lq=dot(q_,vec3(.2126,.7152,.0722));q_=mix(vec3(lq),q_,1.22);gl_FragColor.rgb=q_+(h(gl_FragCoord.xy)-.5)*grain;}`});
   const quad=new THREE.Mesh(new THREE.PlaneGeometry(2,2),mat);quad.frustumCulled=false;const sc=new THREE.Scene();sc.add(quad);
   return{ok:true,rtc,rfx,rrf,fx,rf,mat,V,quad,sc,cam:new THREE.OrthographicCamera(-1,1,1,-1,0,1)}})();
-const QUAL={pr:prTop(),acc:0,n:0,cool:0,bloom:true,tier:CFG.picture==='light'?1:3};function setPicture(k){CFG.picture=k;saveCfg();QUAL.pr=prTop();QUAL.tier=k==='light'?1:3;QUAL.bloom=true;QUAL.acc=QUAL.n=0;QUAL.cool=4;renderer.setPixelRatio(QUAL.pr);resize()}addEventListener('resize',()=>{if(CFG.picture==='4k'){QUAL.pr=prTop();renderer.setPixelRatio(QUAL.pr)}});
+const QUAL={pr:prTop(),acc:0,n:0,cool:0,bloom:true,tier:1};function setPicture(k){CFG.picture=k;saveCfg();QUAL.pr=prTop();QUAL.tier=k==='light'?1:3;QUAL.bloom=true;QUAL.acc=QUAL.n=0;QUAL.cool=4;renderer.setPixelRatio(QUAL.pr);resize()}addEventListener('resize',()=>{if(CFG.picture==='4k'){QUAL.pr=prTop();renderer.setPixelRatio(QUAL.pr)}});
 function cineOn(){return CINE.ok&&CFG.fun&&CFG.fun.cine!==false}
 function finalRender(cam,t,dt){
   // when the frame rate sags, drop the costly light effects one at a time, then the resolution; bring them back when there is headroom

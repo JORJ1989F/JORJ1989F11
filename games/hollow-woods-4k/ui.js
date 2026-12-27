@@ -2,7 +2,7 @@
 let INPUT=matchMedia('(pointer:coarse)').matches?'touch':'key',fc=0,HIT=[],HOV=null,S=1,QS=1;
 const FRAMED=(()=>{try{return window.top!==window.self&&window.top.location.origin===location.origin}catch(e){return false}})();
 const KN2={key:{move:'← →',jump:'Space',use:'E',flare:'F',crouch:'↓',walk:'X',ok:'Enter',back:'Esc'},pad:{move:'Left stick',jump:'A',use:'X',flare:'Y',crouch:'Stick down',walk:'gentle push',ok:'A',back:'B'},touch:{move:'Left thumb',jump:'Jump',use:'Hand',flare:'Light',crouch:'Thumb down',walk:'gentle push',ok:'tap',back:'tap'}},KEYN=k=>KN2[INPUT][k];
-let padRef=null;function rumble(m,d){if(INPUT!='pad'||!OPT.shake||!padRef||!padRef.vibrationActuator)return;try{padRef.vibrationActuator.playEffect('dual-rumble',{duration:d,strongMagnitude:m,weakMagnitude:m*.7})}catch(e){}}
+let padRef=null;function rumble(m,d){window.Rumble&&Rumble.phone(m,d);if(INPUT!='pad'||!OPT.shake||!padRef||!padRef.vibrationActuator)return;try{padRef.vibrationActuator.playEffect('dual-rumble',{duration:d,strongMagnitude:m,weakMagnitude:m*.7})}catch(e){}}
 
 /* ---------- picture size ---------- */
 function resize(){const iw=innerWidth,ih=innerHeight,tall=iw/ih<1.15,a=Math.max(1.3,Math.min(2.35,iw/(tall?iw/1.3:ih)));let h=Math.min(ih,iw/a),w=h*a;W=Math.round(H*a/2)*2;const max=OPT.q==2?1440:OPT.q==0?620:1080*QS;S=Math.min(h*Math.min(devicePixelRatio||1,2),max)/H;cv.width=Math.round(W*S);cv.height=Math.round(H*S);cv.style.width=w+'px';cv.style.height=h+'px';cv.style.top=(tall?Math.max(0,ih*.1):(ih-h)/2)+'px';g.setTransform(S,0,0,S,0,0);g.imageSmoothingQuality='low';farK='';skyK='';VGW=0;document.body.classList.toggle('tall',tall)}

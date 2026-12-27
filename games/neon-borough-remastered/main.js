@@ -28,7 +28,7 @@ async function setTime(k) { look.time = k; keep(); mode = TIME[k]; await E.mood(
 let mirrorOn = true, auto = { t: 0, n: 0 };
 const QUAL = { low: { mirror: 0, range: 95 }, medium: { mirror: .35, range: 130 }, high: { mirror: .5, range: 170 }, ultra: { mirror: .5, range: 190 } };
 function setQuality(k) { look.quality = k; keep(); const n = k === 'auto' ? guess() : k; E.quality(n); const q = QUAL[n]; mirrorOn = q.mirror > 0; if (mirror) { mirror.scale = q.mirror || .3; mirror.size(innerWidth * E.pr, innerHeight * E.pr); } if (city) city.range = q.range; life?.quality(n); if (mode) { G.uRefOn.value = mode.wet > 0 && mirrorOn ? 1 : 0; const b = E.bloom; if (b) { b.strength = mode.night > .5 ? .34 : .12; b.radius = .7; b.threshold = mode.night > .5 ? 1.15 : 2.2; } } }
-function guess() { const gl = E.renderer.getContext(), x = gl.getExtension('WEBGL_debug_renderer_info'), s = x ? String(gl.getParameter(x.UNMASKED_RENDERER_WEBGL)) : ''; const phone = matchMedia('(pointer:coarse)').matches; if (/swiftshader|llvmpipe|software/i.test(s)) return 'low'; if (phone) return 'low'; if (/intel|uhd|iris/i.test(s)) return 'medium'; return 'high'; }
+function guess() { return 'low'; const gl = E.renderer.getContext(), x = gl.getExtension('WEBGL_debug_renderer_info'), s = x ? String(gl.getParameter(x.UNMASKED_RENDERER_WEBGL)) : ''; const phone = matchMedia('(pointer:coarse)').matches; if (/swiftshader|llvmpipe|software/i.test(s)) return 'low'; if (phone) return 'low'; if (/intel|uhd|iris/i.test(s)) return 'medium'; return 'high'; }
 // ------------------------------------------------------------------ the ground everything stands on
 const RD = i => 8 + 48 * i, N = 11; // road centres, in metres
 function streets() {
